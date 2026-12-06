@@ -204,6 +204,3 @@ Bug reports and ideas are welcome. Please open an [issue](../../issues) first; s
 - Markdown by [marked](https://github.com/markedjs/marked) (MIT) and cleaned by [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0).
 - Built with [Tauri](https://tauri.app), [SQLite](https://sqlite.org) via rusqlite, and the RustCrypto `aes-gcm` and `argon2` crates.
 
-## License
-
-[MIT](LICENSE) © 2026 Bryan Jeffrey
