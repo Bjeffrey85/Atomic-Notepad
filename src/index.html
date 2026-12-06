@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Notepad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="atomic-light" class="wrap">
+<div id="app">
+  <header id="topbar">
+    <button class="icon-btn" id="btn-sidebar" title="Show or hide the sidebar (Ctrl+B)"></button>
+    <div id="tabs"></div>
+    <button class="icon-btn" id="btn-new" title="New note (Ctrl+N)"></button>
+    <div class="spacer" id="topbar-spacer"></div>
+    <button class="icon-btn" id="btn-goback" title="GoBack: see and restore earlier versions of your notes"></button>
+    <button class="icon-btn" id="btn-search" title="Search all notes (Ctrl+Shift+F)"></button>
+    <button class="icon-btn" id="btn-preview" title="Markdown preview (Ctrl+E)"></button>
+    <button class="icon-btn" id="btn-menu" title="Menu"></button>
+  </header>
+  <div id="main">
+    <aside id="sidebar">
+      <div class="side-head">
+        <div class="title">Notes</div>
+        <button class="icon-btn" id="sb-new-note" title="New note (Ctrl+N)"></button>
+        <button class="icon-btn" id="sb-new-folder" title="New folder (Ctrl+Shift+N)"></button>
+        <button class="icon-btn" id="sb-collapse" title="Collapse all folders"></button>
+        <button class="icon-btn" id="sb-more" title="More"></button>
+      </div>
+      <div id="tree" tabindex="0"></div>
+    </aside>
+    <div id="resizer"></div>
+    <section id="editor-area">
+      <div id="findbar" hidden>
+        <div class="frow">
+          <button class="icon-btn" id="f-toggle-rep" title="Toggle replace (Ctrl+H)"></button>
+          <input type="text" id="f-find" placeholder="Find" spellcheck="false">
+          <button class="small-btn toggle-btn" id="f-case" title="Match case">Aa</button>
+          <span class="count" id="f-count"></span>
+          <button class="icon-btn" id="f-prev" title="Previous (Shift+Enter)"></button>
+          <button class="icon-btn" id="f-next" title="Next (Enter)"></button>
+          <button class="icon-btn" id="f-close" title="Close (Esc)"></button>
+        </div>
+        <div class="frow" id="f-rep-row" hidden>
+          <span style="width:34px"></span>
+          <input type="text" id="f-rep" placeholder="Replace with" spellcheck="false">
+          <button class="small-btn" id="f-rep-one">Replace</button>
+          <button class="small-btn" id="f-rep-all">Replace all</button>
+        </div>
+      </div>
+      <div id="reqbar" class="bar" hidden></div>
+      <div id="notebar" class="bar" hidden></div>
+      <div id="editors"></div>
+      <div id="empty" hidden>
+        <div>
+          <div class="big">No note open</div>
+          <div class="acts">
+            <button data-act="new-note"><span>New note</span><kbd>Ctrl+N</kbd></button>
+            <button data-act="quick-open"><span>Open a note</span><kbd>Ctrl+P</kbd></button>
+            <button data-act="toggle-sidebar"><span>Show sidebar</span><kbd>Ctrl+B</kbd></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer id="status">
+    <span id="st-save"></span>
+    <span class="crumb" id="st-crumb"></span>
+    <span class="right">
+      <span id="st-sync"></span>
+      <span id="st-pos"></span>
+      <span id="st-count"></span>
+      <span id="st-mode"></span>
+    </span>
+  </footer>
+</div>
+
+<div id="overlay" hidden></div>
+<div id="lock" hidden>
+  <form class="box" id="lock-form">
+    <img src="icon.png" alt="">
+    <h2>Unlock encrypted folders</h2>
+    <div style="color:var(--dim)">Enter your master password.</div>
+    <input class="field" type="password" id="lock-pw" placeholder="Master password" autocomplete="current-password">
+    <div class="err-text" id="lock-err"></div>
+    <div style="display:flex;gap:8px;justify-content:center"><button class="btn" type="button" id="lock-cancel">Cancel</button><button class="btn primary" type="submit">Unlock</button></div>
+    <a href="#" id="lock-forgot" style="font-size:12.5px;color:var(--accent)">Forgot it? Use your recovery key</a>
+  </form>
+</div>
+<div id="toast"></div>
+
+<script src="vendor/marked.js"></script>
+<script src="vendor/purify.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
